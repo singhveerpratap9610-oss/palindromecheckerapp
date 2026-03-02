@@ -1,48 +1,57 @@
 /**
  * ================================================================
- * MAIN CLASS – UseCase1PalindromeCheckerApp
+ * MAIN CLASS – UseCase2PalindromeCheckerApp
  * ================================================================
  *
- * Use Case 1: Application Entry & Welcome Message
+ * Use Case 2: Hardcoded Palindrome Validation
  *
  * Description:
- * This class represents the entry point of the
- * Palindrome Checker Management System.
+ * This class demonstrates basic palindrome validation
+ * using a hardcoded string value.
  *
  * At this stage, the application:
- * - Starts execution from the main() method
- * - Displays a welcome message
- * - Shows application version
+ * - Stores a predefined string
+ * - Compares characters from both ends
+ * - Determines whether the string is a palindrome
+ * - Displays the result on the console
  *
- * No palindrome logic is implemented yet.
- *
- * The goal is to establish a clear startup flow.
+ * This use case introduces fundamental comparison logic
+ * before using advanced data structures.
  *
  * @author Developer
- * @version 1.0
+ * @version 2.0
  */
 public class Main {
 
     /**
-     * Application entry point.
-     *
-     * This is the first method executed by the JVM
-     * when the program starts.
+     * Application entry point for UC2.
      *
      * @param args Command-line arguments
      */
     public static void main(String[] args) {
-        // Application details
-        final String APP_NAME = "Palindrome Checker App";
-        final String APP_VERSION = "1.0";
+        // Hardcoded string to check
+        String text = "madam";
 
-        // Display welcome message and application version
-        System.out.println("========================================");
-        System.out.println(" Welcome to " + APP_NAME);
-        System.out.println(" Version: " + APP_VERSION);
-        System.out.println("========================================");
+        // Check if the hardcoded string is palindrome
+        boolean isPalindrome = true;
+        int left = 0;
+        int right = text.length() - 1;
 
-        // Next steps placeholder or exit message
-        System.out.println("Application started successfully. Ready for next use case.");
+        while (left < right) {
+            if (text.charAt(left) != text.charAt(right)) {
+                isPalindrome = false;
+                break;
+            }
+            left++;
+            right--;
+        }
+
+        // Print result to console
+        System.out.println("Checking hardcoded string: \"" + text + "\"");
+        if (isPalindrome) {
+            System.out.println("Result: It is a palindrome.");
+        } else {
+            System.out.println("Result: It is NOT a palindrome.");
+        }
     }
 }
