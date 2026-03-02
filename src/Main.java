@@ -1,25 +1,25 @@
 /**
  * ------------------------------------------------------------
- * MAIN CLASS - UseCase3PalindromeCheckerApp
+ * MAIN CLASS - UseCase4PalindromeCheckerApp
  * ------------------------------------------------------------
  *
- * Use Case 3: Reverse String Based Palindrome Check
+ * Use Case 4: Character Array Based Palindrome Check
  *
  * Description:
  * This class checks whether a string is a palindrome
- * by reversing the string and comparing it with
- * the original value.
+ * by converting it into a character array and
+ * comparing characters using the two-pointer technique.
  *
  * At this stage, the application:
- * - Iterates the string in reverse order
- * - Builds a reversed version
- * - Compares original and reversed strings
- * - Displays the validation result
+ * - Converts string to char[]
+ * - Uses two-pointer approach
+ * - Compares start and end characters
+ * - Displays validation result
  *
- * This introduces transformation-based validation.
+ * This introduces efficient index-based validation.
  *
  * @author Developer
- * @version 3.0
+ * @version 4.0
  */
 
 import java.util.Scanner;
@@ -27,7 +27,7 @@ import java.util.Scanner;
 public class Main {
 
     /**
-     * Application entry point for UC3.
+     * Application entry point for UC4.
      *
      * @param args Command-line arguments
      */
@@ -36,23 +36,34 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("=================================");
-        System.out.println("Palindrome Checker - UC3");
-        System.out.println("Reverse String Based Validation");
+        System.out.println("Palindrome Checker - UC4");
+        System.out.println("Character Array Validation");
         System.out.println("=================================");
 
-        // Accept input from user
+        // Accept input
         System.out.print("Enter a string: ");
         String input = scanner.nextLine();
 
-        String reversed = "";
+        // Convert string to char array
+        char[] characters = input.toCharArray();
 
-        // Iterate from last character to first
-        for (int i = input.length() - 1; i >= 0; i--) {
-            reversed = reversed + input.charAt(i);
+        int left = 0;
+        int right = characters.length - 1;
+
+        boolean isPalindrome = true;
+
+        // Two-pointer comparison
+        while (left < right) {
+            if (characters[left] != characters[right]) {
+                isPalindrome = false;
+                break;
+            }
+            left++;
+            right--;
         }
 
-        // Compare original and reversed string
-        if (input.equals(reversed)) {
+        // Display result
+        if (isPalindrome) {
             System.out.println("Result: The string is a PALINDROME.");
         } else {
             System.out.println("Result: The string is NOT a palindrome.");
