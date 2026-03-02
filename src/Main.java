@@ -1,33 +1,33 @@
 /**
  * ------------------------------------------------------------
- * MAIN CLASS - UseCase4PalindromeCheckerApp
+ * MAIN CLASS - UseCase5PalindromeCheckerApp
  * ------------------------------------------------------------
  *
- * Use Case 4: Character Array Based Palindrome Check
+ * Use Case 5: Stack-Based Palindrome Checker
  *
  * Description:
  * This class checks whether a string is a palindrome
- * by converting it into a character array and
- * comparing characters using the two-pointer technique.
+ * using a Stack data structure.
  *
  * At this stage, the application:
- * - Converts string to char[]
- * - Uses two-pointer approach
- * - Compares start and end characters
+ * - Pushes characters into a stack
+ * - Pops characters to reverse order
+ * - Compares original and reversed characters
  * - Displays validation result
  *
- * This introduces efficient index-based validation.
+ * This introduces LIFO-based validation logic.
  *
  * @author Developer
- * @version 4.0
+ * @version 5.0
  */
 
 import java.util.Scanner;
+import java.util.Stack;
 
-public class Main {
+public class UseCase5PalindromeCheckerApp {
 
     /**
-     * Application entry point for UC4.
+     * Application entry point for UC5.
      *
      * @param args Command-line arguments
      */
@@ -36,30 +36,30 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("=================================");
-        System.out.println("Palindrome Checker - UC4");
-        System.out.println("Character Array Validation");
+        System.out.println("Palindrome Checker - UC5");
+        System.out.println("Stack Based Validation");
         System.out.println("=================================");
 
         // Accept input
         System.out.print("Enter a string: ");
         String input = scanner.nextLine();
 
-        // Convert string to char array
-        char[] characters = input.toCharArray();
+        Stack<Character> stack = new Stack<>();
 
-        int left = 0;
-        int right = characters.length - 1;
+        // Push all characters into stack
+        for (int i = 0; i < input.length(); i++) {
+            stack.push(input.charAt(i));
+        }
 
         boolean isPalindrome = true;
 
-        // Two-pointer comparison
-        while (left < right) {
-            if (characters[left] != characters[right]) {
+        // Pop and compare
+        for (int i = 0; i < input.length(); i++) {
+            char poppedChar = stack.pop();
+            if (input.charAt(i) != poppedChar) {
                 isPalindrome = false;
                 break;
             }
-            left++;
-            right--;
         }
 
         // Display result
